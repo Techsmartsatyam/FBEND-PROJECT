@@ -1,21 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FBEND</title>
-</head>
+<% layout("/leyout/boilerplate") %>
 <body>
-    <H3>All Listings</H3>
-    <form method="GET" action="/listings/new">
-<button> Create New listing</button>
+   
+    <!-- <h3>All Listings</h3> -->
+     <div id="filters" >
+        <div class="filter" ></div>
+     </div>
 
-    </form>
-    <ul>
-  <%  for(let listing of allListing){ %> 
-    <li><a href="/listings/<%= listing._id %>"> <%= listing.title %> <a/> </li>
+    <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-1 g-4">
+        
+        <% for(let listing of allListing){ %> 
+
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" style="text-decoration: none; color: inherit;">
+                
+                <div class="card h-100 listing-card " >
+                    <img src="<%= listing.image.url %>"
+                         class="card-img-top"
+                         alt="listing"
+                         style="height: 17rem; object-fit: cover;"  
+                    />
+                  <b>  <div class="card-img-overlay"> Guest Favourite</div></b>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b> 
+                    <div class="price-section">
+
+                        <%
+    let discount = 0;
+
+   if(listing.oldPrice && listing.oldPrice > listing.price){
+    discount = Math.round(
+        ((listing.oldPrice - listing.price) / listing.oldPrice) * 100
+    );
+}
+%>
+    <div>
+
+        <% if(listing.oldPrice){ %>
+            <span class="old-price">
+                ₹<%= listing.oldPrice.toLocaleString("en-IN") %>
+            </span>
+        <% } %>
+
+        <span class="new-price">
+            ₹<%= listing.price.toLocaleString("en-IN") %>/night
+        </span>
+       <% if(discount > 0){ %>
+        <span class="discount">
+            <%= discount %>% OFF
+        </span>
     <% } %>
-</ul>
 
+    </div>
+
+    <i class="fa-regular fa-heart wishlist"></i>
+
+</div>
+                    </div>
+                </div>
+
+            </a>
+        </div>
+
+        <% } %>
+
+    </div>
 </body>
-</html>

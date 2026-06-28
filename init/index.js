@@ -12,9 +12,14 @@ main().then( () =>{
 
 async function main() {
     await mongoose.connect(MONGO_URL)
+
 }
 const initDB = async ()=>{
     await Listing.deleteMany({});
+    initData.data=initData.data.map((obj)=>({
+        ...obj,
+        owner:"6a34fe26977228deefa1dfe9",
+    }));
     await Listing.insertMany(initData.data);
     console.log("Data was intialized:");
 }

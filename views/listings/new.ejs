@@ -1,34 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <h3>Create a new Listing</h3>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FBENDt</title>
-</head>
-<body>
-    <form method="POST" action="/listings">
-        <input type="text" name="listing[title]" placeholder="enter title">
-        <br>
-        <br>
+<% layout("/leyout/boilerplate") %>
+<div class="row">
+    <div class="col-8 offset-2">
         
-        <textarea type="text" name ="listing[description]" placeholder="enter about the your place"></textarea>
-        <br>
-        <br>
-    <input name="listing[image]" placeholder="Enter image URL/Link">
-    <br>
-    <br>
-        <input type="[number]" name="listing[price]" placeholder="Enter the price ">
-        <br>
-        <br>
-        <input type="text" name ="listing[location]" placeholder="Enter Location">
-         <br>
-         <br>
-        <input type="text" name="listing[country]" placeholder="Enter Country">
-         <br>
-         <br>
-<button>Add</button>
+    <h3>Create New Listings :</h3>
+    <form method="POST" action="/listings" novalidate
+     class="needs-validation"
+    enctype="multipart/form-data" >
+       <div class="mb-3"> 
+       
+       <b> <lable for="title" class="form-label"> Title</lable></b>
+        <input type="text" name="listing[title]" class="form-control"
+         placeholder="Add Titale"
+         required />
+         <div class="valid-feedback"> Title looks good !  </div>
+    </div>
+         <div class="mb-3"> 
+        <b><lable for="description" class="form-label"> Description</lable></b>
+        <textarea type="text" name ="listing[description]" class="form-control" required ></textarea>
+         <div class="invalid-feedback"> Plz Enter the Discription !</div>
 
+        </div>
+        <div class="mb-3">
+   <b> <lable for="image" class="form-label"  >  Listing image Upload </lable> </b>
+    <input type="file" name="listing[image]" class="form-control" required/>
+         <div class="invalid-feedback">Image is required !  </div>
+
+    </div>
+
+    <div class="row">
+    <div class="mb-3 col-4"> 
+       <b> <lable for="price" class="form-label"> Price</lable> </b>
+        <input type="[number]" name="listing[price]" class="form-control" required   placeholder="1200" />
+         <div class="invalid-feedback"> Plz enter price into standard form:  </div>
+
+</div>
+          
+         <div class="mb-3 col-8">
+      <b>  <lable for="location" class="form-label"> Location</lable> </b>
+        <input type="text" name ="listing[location]"  class="form-control" required  placeholder="Kanpur,Agara Etc"/>
+         <div class="invalid-feedback"> Location important bro !  </div>
+
+    </div>
+</div>
+        <div class="mb-3">
+            <b> <lable for="country" class="form-label"> Country</lable> </b>
+        <input type="text" name="listing[country]" class="form-control" required     placeholder="India "/>
+         <div class="invalid-feedback">Plz Add valid country:  </div>
+        
+        </div>
+<button class="btn btn-dark">Add</button>
     </form>
-</body>
-</html>
+</div>
+</div>

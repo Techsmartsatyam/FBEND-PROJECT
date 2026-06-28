@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb | Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            overflow-x:hidden;
+        }
+
+        /* Hero Section */
+        .hero{
+            min-height:100vh;
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600");
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        .hero-content{
+            max-width:800px;
+        }
+
+        .hero-content h1{
+            font-size:4rem;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:1.3rem;
+            margin-bottom:30px;
+        }
+
+        .explore-btn{
+            padding:14px 35px;
+            font-size:1.1rem;
+            border-radius:50px;
+            font-weight:600;
+        }
+
+        /* Features Section */
+        .features{
+            padding:80px 20px;
+            background:#f8f9fa;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-title h2{
+            font-weight:bold;
+        }
+
+        .feature-card{
+            background:white;
+            padding:30px 20px;
+            border-radius:15px;
+            text-align:center;
+            height:100%;
+            transition:0.3s;
+            box-shadow:0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .feature-icon{
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+
+        /* About Section */
+        .about{
+            padding:80px 20px;
+        }
+
+        .about img{
+            width:100%;
+            border-radius:20px;
+        }
+
+        /* CTA Section */
+        .cta{
+            background:#ff385c;
+            color:white;
+            text-align:center;
+            padding:80px 20px;
+        }
+
+        .cta h2{
+            margin-bottom:20px;
+        }
+
+        /* Footer */
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* Tablet */
+        @media(max-width:992px){
+
+            .hero-content h1{
+                font-size:3rem;
+            }
+
+            .hero-content p{
+                font-size:1.1rem;
+            }
+        }
+
+        /* Mobile */
+        @media(max-width:768px){
+
+            .hero{
+                min-height:90vh;
+            }
+
+            .hero-content h1{
+                font-size:2.3rem;
+            }
+
+            .hero-content p{
+                font-size:1rem;
+            }
+
+            .explore-btn{
+                width:100%;
+                max-width:250px;
+            }
+
+            .features,
+            .about,
+            .cta{
+                padding:60px 15px;
+            }
+
+            .section-title{
+                margin-bottom:30px;
+            }
+        }
+
+        /* Small Mobile */
+        @media(max-width:480px){
+
+            .hero-content h1{
+                font-size:1.9rem;
+            }
+
+            .hero-content p{
+                font-size:0.95rem;
+            }
+
+            .explore-btn{
+                font-size:1rem;
+                padding:12px 20px;
+            }
+
+            footer{
+                font-size:0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Next Stay</h1>
+
+            <p>
+                Discover unique homes, unforgettable experiences,
+                and amazing places around the world.
+            </p>
+
+            <a href="/listings" class="btn btn-danger explore-btn">
+                Explore Stays
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Why Choose Airbnb?</h2>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏡</div>
+                        <h4>Unique Homes</h4>
+                        <p>
+                            Stay in villas, apartments,
+                            cabins and more.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h4>Anywhere</h4>
+                        <p>
+                            Explore thousands of destinations
+                            across the globe.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h4>Trusted Hosts</h4>
+                        <p>
+                            Stay with verified hosts and
+                            highly rated properties.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <img
+                        src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200"
+                        alt="Airbnb Home">
+                </div>
+
+                <div class="col-lg-6">
+                    <h2 class="mb-3">
+                        Travel Like You Belong
+                    </h2>
+
+                    <p class="lead">
+                        Airbnb connects travelers with unique
+                        places to stay around the world.
+                    </p>
+
+                    <p>
+                        Whether you're looking for a luxury villa,
+                        a cozy cabin, or a city apartment,
+                        Airbnb helps you find the perfect stay.
+                    </p>
+
+                    <a href="/listings"
+                       class="btn btn-outline-danger mt-3">
+                        Start Exploring
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready For Your Next Adventure?</h2>
+
+            <p class="mb-4">
+                Explore amazing stays and experiences today.
+            </p>
+
+            <a href="/listings"
+               class="btn btn-light btn-lg">
+                Browse Listings
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="mb-0">
+            © 2026 Airbnb Clone | Made with ❤️ by Satyam
+        </p>
+    </footer>
+
+</body>
+</html>

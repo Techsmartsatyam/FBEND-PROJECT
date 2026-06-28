@@ -2,7 +2,11 @@ const sampleListing = [
   {
     title: "Beachside Villa",
     description: "Beautiful villa near the sea",
-    image: "https://example.com/img1.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 2500,
     location: "Goa",
     country: "India"
@@ -10,7 +14,11 @@ const sampleListing = [
   {
     title: "Mountain Cabin",
     description: "Peaceful cabin in the mountains",
-    image: "https://example.com/img2.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 1800,
     location: "Manali",
     country: "India"
@@ -18,7 +26,11 @@ const sampleListing = [
   {
     title: "City Apartment",
     description: "Modern apartment in city center",
-    image: "https://example.com/img3.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 1500,
     location: "Delhi",
     country: "India"
@@ -26,7 +38,11 @@ const sampleListing = [
   {
     title: "Luxury Palace",
     description: "Royal stay experience",
-    image: "https://example.com/img4.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 5000,
     location: "Jaipur",
     country: "India"
@@ -34,7 +50,11 @@ const sampleListing = [
   {
     title: "Lake House",
     description: "House with lake view",
-    image: "https://example.com/img5.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 2200,
     location: "Udaipur",
     country: "India"
@@ -42,7 +62,11 @@ const sampleListing = [
   {
     title: "Forest Retreat",
     description: "Stay close to nature",
-    image: "https://example.com/img6.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 1700,
     location: "Jim Corbett",
     country: "India"
@@ -50,7 +74,11 @@ const sampleListing = [
   {
     title: "Hill View Hotel",
     description: "Amazing hilltop view rooms",
-    image: "https://example.com/img7.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1455587734955-081b22074882?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 2000,
     location: "Shimla",
     country: "India"
@@ -58,7 +86,11 @@ const sampleListing = [
   {
     title: "Desert Camp",
     description: "Experience desert life",
-    image: "https://example.com/img8.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000",
+      filename: "listingimage"
+    },
+     oldPrice:1500,
     price: 1400,
     location: "Jaisalmer",
     country: "India"
@@ -66,7 +98,11 @@ const sampleListing = [
   {
     title: "Luxury Farmhouse",
     description: "Big farmhouse with pool",
-    image: "https://example.com/img9.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1000",
+      filename: "listingimage"
+    },
+   oldPrice:1500,
     price: 3000,
     location: "Punjab",
     country: "India"
@@ -74,10 +110,15 @@ const sampleListing = [
   {
     title: "Studio Flat",
     description: "Compact and budget friendly",
-    image: "https://example.com/img10.jpg",
+    image: {
+      url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000",
+      filename: "listingimage"
+    },
+    oldPrice:1500,
     price: 900,
     location: "Kanpur",
     country: "India"
   }
 ];
-module.exports = {data :sampleListing};
+
+module.exports = { data: sampleListing };
