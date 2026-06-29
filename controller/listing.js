@@ -42,51 +42,23 @@ module.exports.ShowListing= async(req,res) => {
      res.render("listings/show.ejs",{listing});
     //  console.log(listing);
 };
-
 module.exports.CreateListing = async (req, res, next) => {
     try {
-
         let url = req.file.path;
         let filename = req.file.filename;
 
         const Newlisting = new Listing(req.body.listing);
 
-        // Full address
-        const place = `${Newlisting.location}, ${Newlisting.country}`;
-
-        // Geocoding API Call (Nominatim)
-        const response = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}&limit=1`,
-            {
-                headers: {
-                    "User-Agent": "StayEase/1.0 (educational project)"
-                }
-            }
-        );
-
-        const data = await response.json();
-
-        // DEBUG (optional)
-        // console.log(data);
-
-        if (!data || data.length === 0) {
-            req.flash("error", "Location not found!");
-            return res.redirect("/listings/new");
-        }
-
-        const lon = parseFloat(data[0].lon);
-        const lat = parseFloat(data[0].lat);
-
-        // geometry set
+        // Static Coordinates (Delhi)
         Newlisting.geometry = {
             type: "Point",
-            coordinates: [lon, lat]
+            coordinates: [77.2090, 28.6139] // [longitude, latitude]
         };
 
-        // owner
+        // Owner
         Newlisting.owner = req.user._id;
 
-        // image
+        // Image
         Newlisting.image = {
             url,
             filename
